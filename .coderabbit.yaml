@@ -1,0 +1,24 @@
+﻿version: 1
+general:
+  language: 'ko'
+  summary: true
+  risk_assessment: true
+  suggestions: true
+  max_comments: 50
+  require_tests: true
+  conventional_commits: true
+path_filters:
+  include: ['src/**','apps/**','packages/**','server/**','config/**']
+  exclude: ['**/*.md','**/*.csv','dist/**','build/**','.github/**','node_modules/**']
+review_rules:
+  - name: 'Security baseline'
+    severity: high
+    includes: ['src/**','apps/**','server/**']
+    checks: ['user input validation','authz before actions','secrets not in code']
+  - name: 'Frontend quality'
+    severity: medium
+    includes: ['apps/web/**','packages/ui/**']
+    checks: ['a11y: aria/contrast/keyboard','storybook and tests exist']
+output:
+  mode: 'pull_request_review'
+  group_similar_comments: true

@@ -1,0 +1,9 @@
+﻿node_modules/
+dist/
+build/
+.venv/
+.env
+.env.local
+__pycache__/
+*.log
+__api_backup_20250816002410/

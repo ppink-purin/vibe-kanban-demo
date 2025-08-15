@@ -1,0 +1,8 @@
+﻿{
+  "functions": {
+    "api/**/*.py": { "runtime": "python3.12" }
+  },
+  "crons": [
+    { "path": "/api/jobs/ingest", "schedule": "0 * * * *" }
+  ]
+}

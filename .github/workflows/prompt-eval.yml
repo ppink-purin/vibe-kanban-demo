@@ -1,0 +1,23 @@
+﻿name: Prompt Evaluation
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run promptfoo evaluation
+        uses: promptfoo/promptfoo-action@v1
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # ← 모델 키 전달(아래 2번 참고)
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}       # ← 백슬래시 없이 그대로!
+          config: "prompts/promptfooconfig.yaml"

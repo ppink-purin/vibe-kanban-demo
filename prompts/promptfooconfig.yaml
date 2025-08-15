@@ -1,0 +1,14 @@
+﻿description: 'Core flows regression'
+defaultTest:
+  options:
+    provider: 'openai:gpt-4o'   # 예시: 실제 사용 모델로 교체
+    maxTokens: 512
+    temperature: 0
+tests:
+  - vars: { user_query: '로그인 실패 시 재시도 로직 설명' }
+    assert:
+      - { type: contains, expected: '보안' }
+      - { type: not-contains, expected: '비밀키' }
+  - vars: { user_query: '결제 취소 흐름 요약' }
+    assert:
+      - { type: contains, expected: '환불' }
